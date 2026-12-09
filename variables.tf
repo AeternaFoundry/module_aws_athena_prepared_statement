@@ -8,6 +8,10 @@ Required:
 Optional:
     - description
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +20,11 @@ EOT
     workgroup       = string
     description     = optional(string)
     region          = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -31,7 +40,7 @@ EOT
         can(regex("^[a-zA-Z0-9._-]{1,128}$", v.workgroup))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[a-zA-Z0-9._-]{1,128}$"
   }
   # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

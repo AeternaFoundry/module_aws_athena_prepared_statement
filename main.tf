@@ -6,5 +6,14 @@ resource "aws_athena_prepared_statement" "athena_prepared_statements" {
   workgroup       = each.value.workgroup
   description     = each.value.description
   region          = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
